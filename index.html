@@ -402,13 +402,13 @@ function sun(d){var r=Math.PI/180,n=d/864e5-10957.5,L=(280.46+.9856474*n)*r,g=(3
 var dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=((18.697375+24.065709824*n)%24*15-104.6)*r-ra,la=50.45*r;
 return{up:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(h))/r,am:Math.sin(h)<0}}
 function phase(d){var s=sun(+d);return s.up>6?"day":s.up<-8?"night":s.am?"dawn":"dusk"}
-/* o: cols, rows, hz (ground row), bx (raven centre), bh (raven height), tx,ty (words box), all in squares */
+/* o: cols, rows, hz (ground row), bx (raven centre), bh (raven height), tx,ty (words box), wx (right edge of the paragraphs), all in squares */
 function draw(cv,name,o){var p=P[name],c=cv.getContext("2d"),W=cv.width=o.cols,H=cv.height=o.rows,hz=o.hz,x,y,i;
 function on(x,y,t){return t>(B[(y&3)*4+(x&3)]+.5)/16}
 function px(x,y,k,w,h){c.fillStyle=k;c.fillRect(x,y,w||1,h||1)}
 for(y=0;y<hz;y++){var t=Math.pow(y/hz,1.15)*4.6-.3,b=Math.max(0,Math.min(3,Math.floor(t))),f=Math.max(0,Math.min(1,(t-b-.35)/.5));for(x=0;x<W;x++)px(x,y,p.sky[on(x,y,f)?b+1:b])}
 if(name==="night"){var s=7;for(i=0;i<W*hz/170;i++){s=(s*16807)%2147483647;x=s%W;s=(s*16807)%2147483647;y=s%Math.floor(hz*.8);if(x>o.tx||y>o.ty)px(x,y,i%4?"#5b6572":"#e8edf2")}
-for(x=0;x<W;x++){var u=(x-o.bx)/o.bh,room=hz-o.ty-15,lid=x<o.tx&&o.tx<W?room:1e9,env=Math.exp(-Math.pow(Math.abs(u)/.95,4)),top=o.bh*(1.22*env+.2)+(Math.sin(x*.21)*3+Math.sin(x*.083+1)*5)*(.4+env*.8);if(o.tx>=W)top*=Math.min(1,room/(o.bh*1.42+9));top=Math.min(top,lid);
+for(x=0;x<W;x++){var u=(x-o.bx)/o.bh,room=hz-o.ty-15,lid=o.tx<W?room+Math.max(0,x-o.wx)*3:1e9,env=Math.exp(-Math.pow(Math.abs(u)/.95,4)),top=o.bh*(1.22*env+.2)+(Math.sin(x*.21)*3+Math.sin(x*.083+1)*5)*(.4+env*.8);if(o.tx>=W)top*=Math.min(1,room/(o.bh*1.42+9));top=Math.min(top,lid);
 for(y=Math.max(0,Math.floor(hz-top-14));y<hz;y++){var a=(hz-y)/top,v=a>1?1-(hz-y-top)/14:1,m=Math.max(0,Math.min(1,(env-.12)/.5)),q=(1-m)*(.25+(1-a)*.75)+m*(1.6+(1-a)*.85+Math.sin(x*.21)*.12);q*=v;
 if(on(x,y,q))px(x,y,on(x,y,q-1)?(on(x,y,q-2.05)?"#a6e36a":"#4fb65c"):"#1d6a40")}}}
 if(name==="dusk"){var r=o.bh*.6,cy=hz-o.bh*.52;for(y=Math.floor(cy-r-3);y<hz;y++)for(x=Math.floor(o.bx-r-3);x<o.bx+r+3;x++){var d=Math.hypot(x+.5-o.bx,y+.5-cy);if(d<r)px(x,y,"#ffe9b0");else if(on(x,y,(r+3-d)/4))px(x,y,"#fbd88e")}}
@@ -428,11 +428,13 @@ cv.className="sky";cv.setAttribute("aria-hidden","true");document.body.insertBef
 var fixed=(location.search.match(/[?&]sky=(dawn|day|dusk|night)\b/)||[])[1];
 function paint(){var w=document.body.offsetWidth,h=document.body.offsetHeight,wide=innerWidth>=768,s=wide?4:3,n=near.getBoundingClientRect(),t=document.querySelector(".tagline").getBoundingClientRect(),last=document.querySelector(".tagline p:last-child").getBoundingClientRect();
 var land=parseFloat(getComputedStyle(root).getPropertyValue("--land")),name=fixed||LivingSky.phase(new Date()),key=[w,h,name].join();if(key===was)return;was=key;
-var p=LivingSky.draw(cv,name,{cols:Math.ceil(w/s),rows:Math.ceil(h/s),hz:Math.round((h-land)/s),bx:Math.round((n.left+n.width/2)/s),bh:Math.round(n.height/s),tx:Math.round((wide?w*.5:w)/s),ty:Math.round((last.bottom+scrollY+12)/s),big:wide,ex:wide?Math.round(w*.05/s):far.offsetLeft>=27?1:-1,poles:wide?[.19,.27,.35].map(function(q){return Math.round(q*w/s)}):[]});
+var p=LivingSky.draw(cv,name,{cols:Math.ceil(w/s),rows:Math.ceil(h/s),hz:Math.round((h-land)/s),bx:Math.round((n.left+n.width/2)/s),bh:Math.round(n.height/s),tx:Math.round((wide?w*.5:w)/s),ty:Math.round((last.bottom+scrollY+12)/s),wx:Math.ceil(last.right/s),big:wide,ex:wide?Math.round(w*.05/s):far.offsetLeft>=27?1:-1,poles:wide?[.19,.27,.35].map(function(q){return Math.round(q*w/s)}):[]});
 root.style.setProperty("--ink",p.ink);root.style.setProperty("--foot",p.foot);root.style.background=p.ground}
+function again(){was="";paint()}
 function look(e){[near,far].forEach(function(b,i){var r=b.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;b.classList.toggle("turned",i?!right:right)})}
 addEventListener("resize",paint);addEventListener("pointermove",look);addEventListener("pointerdown",look);/* Before the raven arrives, so a night visitor never sees the plain amber page */
-paint();near.addEventListener("load",function(){was="";paint()});setInterval(paint,6e4);
+paint();near.addEventListener("load",again);/* A browser short of graphics memory empties the canvas and hands it back blank */
+cv.addEventListener("contextrestored",again);setInterval(paint,6e4);
 })();
 </script>
 </body>
