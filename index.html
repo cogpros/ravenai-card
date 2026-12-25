@@ -318,6 +318,46 @@ a:focus:not(:focus-visible) { outline: none; }
   }
   .footer a { min-height: auto; }
 }
+
+/* Living sky: the page is one scene. --bird is the near raven, --far the second one, --land the ground */
+:root { --bird: min(264px, 66vw); --far: min(100px, 25vw); --land: 116px; --ink: #0a0a0a; --foot: #c9c2ba; }
+/* On html so the scene is not tiled below a page shorter than the window */
+html { background: #0a0a0a; }
+body { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: linear-gradient(#e39a48 calc(100% - var(--land)), #0a0a0a 0) #0a0a0a; color: var(--ink); overflow-x: hidden; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.header, .tagline { position: relative; width: 100%; }
+.header { position: static; padding: 36px 0 0; }
+.header .container { position: static; }
+.header__inner { display: block; }
+.header__logo { position: absolute; bottom: calc(var(--land) - 8px); width: auto; height: var(--bird); }
+.header__logo--right { right: 8px; transform: scaleX(-1); }
+.header__logo--left { left: max(8px, calc(50vw - 165px)); height: var(--far); bottom: calc(var(--land) - 3px); transform: none; }
+.header__logo.turned { transform: scaleX(1); }
+.header__logo--left.turned { transform: scaleX(-1); }
+.header__wordmark, .header__sub { position: relative; color: var(--ink); }
+.header__wordmark { font-size: 1.75rem; letter-spacing: 0.08em; line-height: 1.2; }
+.header__sub { font-size: 1rem; margin-top: 4px; }
+.tagline { text-align: left; max-width: none; padding: var(--space-md) var(--space-sm) 0; padding-bottom: calc(var(--bird) + var(--land) + 8px); }
+.tagline p, .tagline a, .tagline a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.tagline a, .footer a { transition: none; }
+main { flex: 1; }
+.footer { position: absolute; left: 0; right: 0; bottom: 0; height: var(--land); padding: 10px 0 0; }
+.footer__content, .footer__pipe, .footer a, .footer a:hover { color: var(--foot); }
+.footer a { min-height: 44px; }
+a:focus, .tagline a:focus-visible, .footer a:focus-visible { outline-color: currentColor; }
+@media (min-width: 768px) {
+  :root { --bird: min(388px, 44vw); --far: 152px; --land: 88px; }
+  .header { padding-top: 56px; }
+  .header__logo--right { right: max(5vw, calc(50vw - 560px)); }
+  .header__logo--left { left: calc(100vw - max(5vw, calc(50vw - 560px)) - var(--bird) * 1.5); }
+  .header__wordmark { font-size: 2.5rem; }
+  .header__sub { font-size: 1.125rem; }
+  .header .container, .tagline.container { max-width: 1120px; }
+  .tagline { padding-bottom: calc(var(--land) + 200px); }
+  .tagline p { max-width: min(24em, 44vw); }
+  .footer { padding-top: 34px; }
+  .footer a { min-height: auto; }
+}
 </style>
 </head>
 <body>
@@ -325,9 +365,9 @@ a:focus:not(:focus-visible) { outline: none; }
 <header class="header">
 <div class="container">
 <div class="header__inner">
-<svg class="header__logo header__logo--left" role="img" aria-labelledby="raven-logo-title" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><title id="raven-logo-title">Raven Systems logo</title><path d="M23.6 5.9 L20.2 7.6 L17.7 9.3 L16.0 10.9 L6.7 12.6 L2.5 14.3 L0.8 16.0 L0.0 17.7 L18.5 19.4 L15.2 21.1 L10.9 22.7 L7.6 24.4 L5.1 26.1 L21.9 27.8 L22.7 29.5 L22.7 31.2 L22.7 32.8 L22.7 34.5 L22.7 36.2 L22.7 37.9 L24.4 39.6 L29.5 41.3 L35.4 41.3 L35.4 39.6 L36.2 37.9 L37.9 36.2 L39.6 34.5 L42.9 32.8 L45.5 31.2 L46.3 29.5 L47.2 27.8 L48.0 26.1 L48.0 24.4 L47.2 22.7 L46.3 21.1 L45.5 19.4 L46.3 17.7 L45.5 16.0 L43.8 14.3 L40.4 12.6 L41.3 10.9 L32.0 9.3 L29.5 7.6 L26.1 5.9 Z" fill="#fff"/></svg>
+<img class="header__logo header__logo--left" src="raven.png" width="456" height="480" alt="Raven Systems logo">
 <h1 class="header__wordmark">RAVEN SYSTEMS</h1>
-<svg class="header__logo header__logo--right" role="img" aria-hidden="true" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M23.6 5.9 L20.2 7.6 L17.7 9.3 L16.0 10.9 L6.7 12.6 L2.5 14.3 L0.8 16.0 L0.0 17.7 L18.5 19.4 L15.2 21.1 L10.9 22.7 L7.6 24.4 L5.1 26.1 L21.9 27.8 L22.7 29.5 L22.7 31.2 L22.7 32.8 L22.7 34.5 L22.7 36.2 L22.7 37.9 L24.4 39.6 L29.5 41.3 L35.4 41.3 L35.4 39.6 L36.2 37.9 L37.9 36.2 L39.6 34.5 L42.9 32.8 L45.5 31.2 L46.3 29.5 L47.2 27.8 L48.0 26.1 L48.0 24.4 L47.2 22.7 L46.3 21.1 L45.5 19.4 L46.3 17.7 L45.5 16.0 L43.8 14.3 L40.4 12.6 L41.3 10.9 L32.0 9.3 L29.5 7.6 L26.1 5.9 Z" fill="#fff"/></svg>
+<img class="header__logo header__logo--right" src="raven.png" width="456" height="480" alt="" aria-hidden="true">
 </div>
 <p class="header__sub">Deployment. Skills. Support.</p>
 </div>
@@ -350,5 +390,52 @@ a:focus:not(:focus-visible) { outline: none; }
 </p>
 </div>
 </footer>
+<script>
+/* Living sky: a pixel Saskatchewan sky, drawn in squares, that follows the sun over the province. */
+var LivingSky=(function(){
+var B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+var P={dawn:{sky:["#a08fc0","#c79fba","#e8b0ac","#f6c6a4","#fbdcae"],ground:"#2a2130",far:"#5d4a68",face:"#75608a",ink:"#0a0a0a",foot:"#e6dcec"},
+day:{sky:["#86b7d8","#9fc7e0","#bcd8e6","#d9e7e6","#f3ede2"],ground:"#d3aa50",far:"#8c3f30",face:"#a9523d",ink:"#0a0a0a",foot:"#0a0a0a"},
+dusk:{sky:["#d07c35","#dc9040","#e8a54e","#f2b962","#f8cd80"],ground:"#0a0a0a",far:"#6b3216",face:"#83431f",ink:"#0a0a0a",foot:"#c9c2ba"},
+night:{sky:["#0a0a0a","#0a0a0a","#0c1118","#0e1a22","#10262a"],ground:"#050505",far:"#04100c",face:"#0a2018",lamp:"#ffd36b",ink:"#ffffff",foot:"#9a9a9a"}};
+function sun(d){var r=Math.PI/180,n=d/864e5-10957.5,L=(280.46+.9856474*n)*r,g=(357.528+.9856003*n)*r,l=L+(1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r;
+var dec=Math.asin(Math.sin(e)*Math.sin(l)),ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=((18.697375+24.065709824*n)%24*15-104.6)*r-ra,la=50.45*r;
+return{up:Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(h))/r,am:Math.sin(h)<0}}
+function phase(d){var s=sun(+d);return s.up>6?"day":s.up<-8?"night":s.am?"dawn":"dusk"}
+/* o: cols, rows, hz (ground row), bx (raven centre), bh (raven height), tx,ty (words box), wx (right edge of the paragraphs), all in squares */
+function draw(cv,name,o){var p=P[name],c=cv.getContext("2d"),W=cv.width=o.cols,H=cv.height=o.rows,hz=o.hz,x,y,i;
+function on(x,y,t){return t>(B[(y&3)*4+(x&3)]+.5)/16}
+function px(x,y,k,w,h){c.fillStyle=k;c.fillRect(x,y,w||1,h||1)}
+for(y=0;y<hz;y++){var t=Math.pow(y/hz,1.15)*4.6-.3,b=Math.max(0,Math.min(3,Math.floor(t))),f=Math.max(0,Math.min(1,(t-b-.35)/.5));for(x=0;x<W;x++)px(x,y,p.sky[on(x,y,f)?b+1:b])}
+if(name==="night"){var s=7;for(i=0;i<W*hz/170;i++){s=(s*16807)%2147483647;x=s%W;s=(s*16807)%2147483647;y=s%Math.floor(hz*.8);if(x>o.tx||y>o.ty)px(x,y,i%4?"#5b6572":"#e8edf2")}
+for(x=0;x<W;x++){var u=(x-o.bx)/o.bh,room=hz-o.ty-15,lid=o.tx<W?room+Math.max(0,x-o.wx)*3:1e9,env=Math.exp(-Math.pow(Math.abs(u)/.95,4)),top=o.bh*(1.22*env+.2)+(Math.sin(x*.21)*3+Math.sin(x*.083+1)*5)*(.4+env*.8);if(o.tx>=W)top*=Math.min(1,room/(o.bh*1.42+9));top=Math.min(top,lid);
+for(y=Math.max(0,Math.floor(hz-top-14));y<hz;y++){var a=(hz-y)/top,v=a>1?1-(hz-y-top)/14:1,m=Math.max(0,Math.min(1,(env-.12)/.5)),q=(1-m)*(.25+(1-a)*.75)+m*(1.6+(1-a)*.85+Math.sin(x*.21)*.12);q*=v;
+if(on(x,y,q))px(x,y,on(x,y,q-1)?(on(x,y,q-2.05)?"#a6e36a":"#4fb65c"):"#1d6a40")}}}
+if(name==="dusk"){var r=o.bh*.6,cy=hz-o.bh*.52;for(y=Math.floor(cy-r-3);y<hz;y++)for(x=Math.floor(o.bx-r-3);x<o.bx+r+3;x++){var d=Math.hypot(x+.5-o.bx,y+.5-cy);if(d<r)px(x,y,"#ffe9b0");else if(on(x,y,(r+3-d)/4))px(x,y,"#fbd88e")}}
+if(name==="day"||name==="dawn"){var k=name==="day"?"#ffffff":"#fde6cf";[[.16,.7,15],[.24,.68,11],[.58,.2,17],[.66,.17,13],[.93,.34,12]].forEach(function(z){var X=z[0]*W,Y=z[1]*hz,R=z[2]*Math.min(1,W/200+.2);if(X-R<o.tx&&Y-R*.4<o.ty)return;for(y=Math.floor(Y-R*.4);y<Y+2;y++)for(x=Math.floor(X-R);x<X+R;x++){var d=Math.hypot((x-X)/R,(y-Y)/(R*.4));if(on(x,y,(1-d)*2.6))px(x,y,k)}})}
+var g=p.far,E=o.ex,Q=o.big?[[9,2],[8,4],[7,6],[6,8],[7,6],[7,6],[7,6],[7,6],[6,8],[4,12],[2,16],[1,18],[2,16]]:[[4,1],[3,3],[3,3],[3,3],[2,5],[1,7],[0,9],[1,7]],up=o.big?33:17;
+if(E>=0){for(y=0;y<up;y++){var q=Q[Math.min(y,Q.length-1)];px(E+q[0],hz-up+y,p.face,q[1]);px(E+q[0]+Math.ceil(q[1]*.62),hz-up+y,g,Math.floor(q[1]*.38))}
+if(o.big){for(y=0;y<11;y++)px(E+18,hz-11+y,g,y<4?3+y*2:9);px(E+5,hz-7,g,4,7);px(E+9,hz-28,p.lamp||g,2,2)}else px(E+4,hz-15,p.lamp||g)}
+(o.poles||[]).forEach(function(q,j,A){px(q,hz-13,g,1,13);px(q-2,hz-12,g,5);if(A[j+1]!=null)for(x=q;x<A[j+1];x++){var m=(x-q)/(A[j+1]-q);px(x,hz-12+Math.round(4*m*(1-m)*4),g)}});
+px(0,hz,p.ground,W,H-hz);for(x=0;x<W;x++){i=(x*7919%13);if(i<5)px(x,hz-1,p.ground);if(i===1)px(x,hz-2,p.ground)}
+if(name==="day")for(y=hz+1;y<hz+7;y++)for(x=0;x<W;x++)if((x*31+y*17)%(5+(y-hz)*4)===0)px(x,y,"#b1852f");
+return p}
+return{draw:draw,phase:phase,sun:sun,P:P}})();
+
+(function(){
+var cv=document.createElement("canvas"),root=document.documentElement,near=document.querySelector(".header__logo--right"),far=document.querySelector(".header__logo--left"),was="";
+cv.className="sky";cv.setAttribute("aria-hidden","true");document.body.insertBefore(cv,document.body.firstChild);
+var fixed=(location.search.match(/[?&]sky=(dawn|day|dusk|night)\b/)||[])[1];
+function paint(){var w=document.body.offsetWidth,h=document.body.offsetHeight,wide=innerWidth>=768,s=wide?4:3,n=near.getBoundingClientRect(),t=document.querySelector(".tagline").getBoundingClientRect(),last=document.querySelector(".tagline p:last-child").getBoundingClientRect();
+var land=parseFloat(getComputedStyle(root).getPropertyValue("--land")),name=fixed||LivingSky.phase(new Date()),key=[w,h,name].join();if(key===was)return;was=key;
+var p=LivingSky.draw(cv,name,{cols:Math.ceil(w/s),rows:Math.ceil(h/s),hz:Math.round((h-land)/s),bx:Math.round((n.left+n.width/2)/s),bh:Math.round(n.height/s),tx:Math.round((wide?w*.5:w)/s),ty:Math.round((last.bottom+scrollY+12)/s),wx:Math.ceil(last.right/s),big:wide,ex:wide?Math.round(w*.05/s):far.offsetLeft>=27?1:-1,poles:wide?[.19,.27,.35].map(function(q){return Math.round(q*w/s)}):[]});
+root.style.setProperty("--ink",p.ink);root.style.setProperty("--foot",p.foot);root.style.background=p.ground}
+function again(){was="";paint()}
+function look(e){[near,far].forEach(function(b,i){var r=b.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;b.classList.toggle("turned",i?!right:right)})}
+addEventListener("resize",paint);addEventListener("pointermove",look);addEventListener("pointerdown",look);/* Before the raven arrives, so a night visitor never sees the plain amber page */
+paint();near.addEventListener("load",again);/* A browser short of graphics memory empties the canvas and hands it back blank */
+cv.addEventListener("contextrestored",again);setInterval(paint,6e4);
+})();
+</script>
 </body>
 </html>
